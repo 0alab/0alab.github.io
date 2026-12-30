@@ -37,7 +37,7 @@ details:not([open])>summary::after{content:"□"}
 #top img{width:100%;display:block;border:2px solid var(--ink);image-rendering:pixelated}
 img{height:auto}h1{font-size:clamp(40px,8vw,68px);line-height:1.1;margin:0 0 10px}#top p{margin:0 0 12px;font-size:18px}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;margin:0}dt{color:var(--red)}dd{margin:0}
-.app{grid-column:span 6}.app img{width:100%;display:block;border:2px solid var(--ink)}.app h3{font-size:26px;line-height:1.3;margin:14px 0 4px}.app p{margin:0 0 14px}
+.works{grid-column:span 12;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:inherit}.works .win{grid-column:auto;align-self:stretch}.works details:not([open]){align-self:start}.app img{width:100%;aspect-ratio:40/21;object-fit:cover;display:block;border:2px solid var(--ink)}.app h3{font-size:26px;line-height:1.3;margin:14px 0 4px}.app p{margin:0 0 14px}
 .btn{display:inline-block;background:var(--gray);color:var(--ink);text-decoration:none;border:2px solid;border-color:#fff var(--ink) var(--ink) #fff;box-shadow:0 0 0 2px var(--ink);padding:8px 24px;font-size:18px;margin:2px}.btn:active{border-color:var(--ink) #fff #fff var(--ink)}
 .half{grid-column:span 6}
 .yr{display:grid;grid-template-columns:minmax(0,21em) minmax(0,1fr);gap:0 16px;align-items:center;padding:7px 0;border-bottom:1px dashed #bbb4aa}
@@ -48,14 +48,13 @@ ul{list-style:none;margin:0;padding:0}.aw{columns:2;column-gap:32px}.aw li,.li l
 li>b{color:var(--red)}li small{display:block;font-size:14px;color:#5c5450;line-height:1.45}
 .new{background:var(--sun);padding:0 6px}
 footer{grid-column:span 12;color:#fff;text-align:center}
-@media(max-width:760px){.app,.half{grid-column:span 12}.aw{columns:1}.yr{grid-template-columns:1fr}.ax>span:first-child{display:none}#top .in{grid-template-columns:minmax(0,1fr)}#top img{max-width:230px}nav time{display:none}nav a{padding:0 11px}}
+@media(max-width:760px){.half{grid-column:span 12}.aw{columns:1}.yr{grid-template-columns:1fr}.ax>span:first-child{display:none}#top .in{grid-template-columns:minmax(0,1fr)}#top img{max-width:230px}nav time{display:none}nav a{padding:0 11px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
 <nav aria-label="ページの中"><a href="#top">あるみ</a><a href="#works">作ったもの</a><a href="#robo">ロボコン</a><a href="#award">受賞</a><a href="#lab">研究</a><a href="#press">掲載</a><time id="clk"></time></nav>
 <main>
 <details class="win" id="top" open><summary><h2>プロフィール.exe</h2></summary><div class="in"><img src="arumi.png" width="704" height="704" alt="マフラーを巻いた、あるみのドット絵"><div><h1>あるみ</h1><p>基本的な役割はメカ設計・加工です！<br>ゲームと占いも作りました。</p><dl><dt>出身</dt><dd>福岡県北九州市</dd><dt>学校</dt><dd>大阪工大（学士）→ 東京工大（修士）→ 筑波大（博士・D1）</dd><dt>好物</dt><dd>ぜんざいと、きなこもち</dd><dt>ID</dt><dd>a_menbei</dd></dl></div></div></details>
-<details class="win app" id="works" open><summary><h2>打ち分け列車.exe</h2></summary><div class="in"><img src="train.png" width="1200" height="630" alt="猫が運転するおもちゃの列車と、3 つの Python の行"><h3>打ち分け列車</h3><p>Python のタイピングゲーム。よく似た 3 行から正しい 1 行を打つと、列車になって出てくる。スマホはタップで遊べる。</p><a class="btn" href="https://0alab.github.io/uchiwake-ressha/">あそぶ</a></div></details>
-<details class="win app" open><summary><h2>うらめしくないや.exe</h2></summary><div class="in"><img src="obake.png" width="1200" height="630" alt="星の帽子をかぶった白いおばけの M"><h3>うらめしくないや</h3><p>おばけの M が占うアプリ。カード、ルーン、星占いなどから選べる。入れた内容は、どこにも送られない。</p><a class="btn" href="https://0alab.github.io/urameshikunaiya/">占ってもらう</a></div></details>
+<div class="works" id="works"></div>
 <details class="win" id="robo" open><summary><h2>ロボコン年表.xls</h2></summary><div class="in" id="yrs"></div></details>
 <details class="win" id="award" open><summary><h2>受賞.txt</h2></summary><div class="in"><ul class="aw" id="aws"></ul></div></details>
 <details class="win" id="lab" open><summary><h2>研究</h2></summary><div class="in"><p style="margin:0">専門は、ロボット工学 → 教育工学 → 防災工学。<br>いまは博士課程で、防災とロボットの研究をしている。</p></div></details>
@@ -67,6 +66,12 @@ footer{grid-column:span 12;color:#fff;text-align:center}
 <script>
 {
 const $=i=>document.getElementById(i);
+// 作ったもの: 1 段に最大 3 つ。足すときは [窓の題名, 画像, 画像の説明, 名前, 説明, ボタンの文字, 行き先] を 1 行足す（ボタンが要らなければ最後の 2 つは書かない）
+const W=[
+['打ち分け列車.exe','train.png','猫が運転するおもちゃの列車と、3 つの Python の行','打ち分け列車','Python のタイピングゲーム。よく似た 3 行から正しい 1 行を打つと、列車になって出てくる。スマホはタップで遊べる。','あそぶ','https://0alab.github.io/uchiwake-ressha/'],
+['うらめしくないや.exe','obake.png','星の帽子をかぶった白いおばけの M','うらめしくないや','おばけの M が占うアプリ。カード、ルーン、星占いなどから選べる。入れた内容は、どこにも送られない。','占ってもらう','https://0alab.github.io/urameshikunaiya/'],
+];
+$('works').innerHTML=W.map(([t,g,a,n,d,b,u])=>`<details class="win app" open><summary><h2>${t}</h2></summary><div class="in"><img src="${g}" alt="${a}"><h3>${n}</h3><p>${d}</p>${u?`<a class="btn" href="${u}">${b}</a>`:''}</div></details>`).join('');
 const Y=[[2014,2016,'創造アイデアロボットコンテスト',''],[2017,2018,'全国高等学校ロボット競技大会',''],[2021,2022,'レスキューロボットコンテスト','大工大エンジュニア'],[2021,2022,'NHK学生ロボットコンテスト','大工大エンジュニア'],[2022,2025,'キャチロボバトルコンテスト','重力に逆らうねこ'],[2022,2022,'MONO-COTO INNOVATION 2022','個人'],[2023,2025,'レスキューロボットコンテスト','K.KNIGHTS'],[2025,2025,'XROBOCON','ロボット技術研究会／MECHANEKKO'],[2026,2026,'レスキューロボットコンテスト','ロボット技術研究会／Beast-Lab.']];
 const p=y=>(y-2014)/13*100;
 $('yrs').innerHTML='<div class="yr ax"><span></span><span class="bar">'+[2014,2017,2020,2023,2026].map(y=>`<span style="left:${y===2026?'auto;right:0':p(y)+'%'}">${y}</span>`).join('')+'</span></div>'+Y.map(([a,b,n,t])=>`<div class="yr"><div>${n}<small>${a===b?a:a+'〜'+b} 年${t?'　'+t:''}</small></div><div class="bar${n.startsWith('レスキュー')?' k':''}"><i style="left:${p(a)}%;width:${(b-a+1)/13*100}%"></i></div></div>`).join('');
@@ -77,6 +82,6 @@ const pl=a=>a.map(([n,s])=>`<li style="grid-template-columns:1fr"><div>${n}${s?`
 $('team').innerHTML=pl([['KINKI KNIGHTS','言い出しっぺで団体をつくった。'],['東京科学大学ロボット技術研究会','20-romrom。Assist・Beast（代表）'],['重力に逆らうねこ','キャチロボ出場時のチーム名（22〜25）'],['あるみにうむ','Maker Faire や NT での出展名']]);
 $('lic').innerHTML=pl([['3 次元 CAD 利用技術者試験 2 級'],['危険物取扱者 乙種 4 類','6 類は合格証を申請前になくした'],['高等学校教諭一種免許状（工業）'],['その他いろいろ','たいていの特別講習は受けた気がする。溶接、クレーン、玉掛けとか'],['ドローン飛ばせるように研修受けてます！']]);
 const t=()=>{const d=new Date;$('clk').textContent=`${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`};t();setInterval(t,10000);
-for(const a of document.querySelectorAll('nav a'))a.onclick=()=>{document.querySelector(a.getAttribute('href')).open=true};
+for(const a of document.querySelectorAll('nav a'))a.onclick=()=>{const e=document.querySelector(a.getAttribute('href'));if(e.tagName==='DETAILS')e.open=true};
 }
 </script></body></html>
