@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>あるみの部屋</title>
+<meta name="claude:search" content="あるみの個人ホームページ。昔のパソコンの画面のような見た目で、作ったゲームと占い、ロボコンの年表、受賞、掲載を窓に分けて並べている。窓は題名の帯を押すとたためる。赤いチェック柄の壁紙。personal homepage, portfolio, retro desktop.">
+<meta name="description" content="ロボットのメカ設計と加工をする、あるみのページ。ゲームと占いも作っています。">
+<link rel="canonical" href="https://0alab.github.io/">
+<link rel="icon" href="arumi.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="あるみの部屋">
+<meta property="og:description" content="ロボットのメカ設計と加工をする、あるみのページ。ゲームと占いも作っています。">
+<meta property="og:url" content="https://0alab.github.io/">
+<meta property="og:image" content="https://0alab.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="赤いチェック柄の壁紙に、あるみのプロフィールの窓が開いている画面">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
+<style>
+:root{color-scheme:light;--navy:#1c305c;--gray:#d8d5cd;--ink:#221a1c;--red:#7d2435;--sun:#ffe27a;--lo:#77716a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16px/1.7 DotGothic16,"MS Gothic",monospace;font-synthesis:none;overflow-x:clip;
+background:repeating-linear-gradient(90deg,#0003 0 44px,#0000 44px 88px,#f3dfc433 88px 94px,#0000 94px 132px),repeating-linear-gradient(#0003 0 44px,#0000 44px 88px,#f3dfc433 88px 94px,#0000 94px 132px),#8f2f42}
+h1,h2,h3,b,strong{font-weight:400}a{color:#1d3f9a}
+nav{position:sticky;top:0;z-index:5;background:var(--gray);border-bottom:2px solid var(--ink);display:flex;overflow-x:auto;padding:0 max(3vw,8px);scrollbar-width:none}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:0 14px;line-height:46px}nav a:hover{background:var(--navy);color:#fff}nav time{margin-left:auto;padding-left:14px;line-height:46px;flex:none}
+main{max-width:1160px;margin:auto;padding:clamp(18px,3vw,36px) 16px 48px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(18px,2.4vw,28px)}
+.win{grid-column:span 12;background:var(--gray);border:2px solid;border-color:#fff var(--ink) var(--ink) #fff;box-shadow:6px 6px 0 #2b0b1299;padding:4px;align-self:start}
+summary{list-style:none;cursor:pointer;background:var(--navy);color:#fff;display:flex;align-items:center;gap:10px;padding:2px 4px 2px 12px;min-height:44px;font-size:17px}
+summary::-webkit-details-marker{display:none}summary h2{font-size:inherit;margin:0;flex:1}
+summary::after{content:"＿";width:32px;height:32px;line-height:26px;text-align:center;background:var(--gray);color:var(--ink);border:2px solid;border-color:#fff var(--ink) var(--ink) #fff}
+details:not([open])>summary::after{content:"□"}
+:focus-visible{outline:3px dashed var(--sun);outline-offset:-4px}
+.in{background:#fff;border:2px solid;border-color:var(--lo) #fff #fff var(--lo);margin-top:4px;padding:clamp(14px,2.4vw,24px)}
+#top .in{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:center}
+#top img{width:100%;display:block;border:2px solid var(--ink);image-rendering:pixelated}
+img{height:auto}h1{font-size:clamp(40px,8vw,68px);line-height:1.1;margin:0 0 10px}#top p{margin:0 0 12px;font-size:18px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;margin:0}dt{color:var(--red)}dd{margin:0}
+.app{grid-column:span 6}.app img{width:100%;display:block;border:2px solid var(--ink)}.app h3{font-size:26px;line-height:1.3;margin:14px 0 4px}.app p{margin:0 0 14px}
+.btn{display:inline-block;background:var(--gray);color:var(--ink);text-decoration:none;border:2px solid;border-color:#fff var(--ink) var(--ink) #fff;box-shadow:0 0 0 2px var(--ink);padding:8px 24px;font-size:18px;margin:2px}.btn:active{border-color:var(--ink) #fff #fff var(--ink)}
+.half{grid-column:span 6}
+.yr{display:grid;grid-template-columns:minmax(0,21em) minmax(0,1fr);gap:0 16px;align-items:center;padding:7px 0;border-bottom:1px dashed #bbb4aa}
+.yr small{display:block;font-size:14px;color:#5c5450;line-height:1.4}
+.bar{height:26px;background:repeating-linear-gradient(90deg,#e6e2da 0 1px,#0000 1px calc(100%/13)) #f6f4ef;position:relative}.bar i{position:absolute;inset-block:3px;background:var(--navy);border:2px solid var(--ink)}.bar.k i{background:var(--red)}
+.ax{border:0;padding:0}.ax .bar{font-size:14px;background:none;height:22px}.ax span span{position:absolute}
+ul{list-style:none;margin:0;padding:0}.aw{columns:2;column-gap:32px}.aw li,.li li{break-inside:avoid;display:grid;grid-template-columns:3.4em minmax(0,1fr);padding:7px 0;border-bottom:1px dashed #bbb4aa}
+li>b{color:var(--red)}li small{display:block;font-size:14px;color:#5c5450;line-height:1.45}
+.new{background:var(--sun);padding:0 6px}
+footer{grid-column:span 12;color:#fff;text-align:center}
+@media(max-width:760px){.app,.half{grid-column:span 12}.aw{columns:1}.yr{grid-template-columns:1fr}.ax>span:first-child{display:none}#top .in{grid-template-columns:minmax(0,1fr)}#top img{max-width:230px}nav time{display:none}nav a{padding:0 11px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<nav aria-label="ページの中"><a href="#top">あるみ</a><a href="#works">作ったもの</a><a href="#robo">ロボコン</a><a href="#award">受賞</a><a href="#lab">研究</a><a href="#press">掲載</a><time id="clk"></time></nav>
+<main>
+<details class="win" id="top" open><summary><h2>プロフィール.exe</h2></summary><div class="in"><img src="arumi.png" width="704" height="704" alt="マフラーを巻いた、あるみのドット絵"><div><h1>あるみ</h1><p>基本的な役割はメカ設計・加工です！<br>ゲームと占いも作りました。</p><dl><dt>出身</dt><dd>福岡県北九州市</dd><dt>学校</dt><dd>大阪工大（学士）→ 東京工大（修士）→ 筑波大（博士・D1）</dd><dt>好物</dt><dd>ぜんざいと、きなこもち</dd><dt>ID</dt><dd>a_menbei</dd></dl></div></div></details>
+<details class="win app" id="works" open><summary><h2>打ち分け列車.exe</h2></summary><div class="in"><img src="train.png" width="1200" height="630" alt="猫が運転するおもちゃの列車と、3 つの Python の行"><h3>打ち分け列車</h3><p>Python のタイピングゲーム。よく似た 3 行から正しい 1 行を打つと、列車になって出てくる。スマホはタップで遊べる。</p><a class="btn" href="https://0alab.github.io/uchiwake-ressha/">あそぶ</a></div></details>
+<details class="win app" open><summary><h2>うらめしくないや.exe</h2></summary><div class="in"><img src="obake.png" width="1200" height="630" alt="星の帽子をかぶった白いおばけの M"><h3>うらめしくないや</h3><p>おばけの M が占うアプリ。カード、ルーン、星占いなどから選べる。入れた内容は、どこにも送られない。</p><a class="btn" href="https://0alab.github.io/urameshikunaiya/">占ってもらう</a></div></details>
+<details class="win" id="robo" open><summary><h2>ロボコン年表.xls</h2></summary><div class="in" id="yrs"></div></details>
+<details class="win" id="award" open><summary><h2>受賞.txt</h2></summary><div class="in"><ul class="aw" id="aws"></ul></div></details>
+<details class="win" id="lab" open><summary><h2>研究</h2></summary><div class="in"><p style="margin:0">専門は、ロボット工学 → 教育工学 → 防災工学。<br>いまは博士課程で、防災とロボットの研究をしている。</p></div></details>
+<details class="win half" open><summary><h2>チーム</h2></summary><div class="in"><ul class="li" id="team"></ul></div></details>
+<details class="win half" open><summary><h2>資格</h2></summary><div class="in"><ul class="li" id="lic"></ul></div></details>
+<details class="win" id="press" open><summary><h2>掲載・登壇</h2></summary><div class="in"><ul class="aw" id="prs"></ul></div></details>
+<footer>© 2026 あるみ</footer>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const Y=[[2014,2016,'創造アイデアロボットコンテスト',''],[2017,2018,'全国高等学校ロボット競技大会',''],[2021,2022,'レスキューロボットコンテスト','大工大エンジュニア'],[2021,2022,'NHK学生ロボットコンテスト','大工大エンジュニア'],[2022,2025,'キャチロボバトルコンテスト','重力に逆らうねこ'],[2022,2022,'MONO-COTO INNOVATION 2022','個人'],[2023,2025,'レスキューロボットコンテスト','K.KNIGHTS'],[2025,2025,'XROBOCON','ロボット技術研究会／MECHANEKKO'],[2026,2026,'レスキューロボットコンテスト','ロボット技術研究会／Beast-Lab.']];
+const p=y=>(y-2014)/13*100;
+$('yrs').innerHTML='<div class="yr ax"><span></span><span class="bar">'+[2014,2017,2020,2023,2026].map(y=>`<span style="left:${y===2026?'auto;right:0':p(y)+'%'}">${y}</span>`).join('')+'</span></div>'+Y.map(([a,b,n,t])=>`<div class="yr"><div>${n}<small>${a===b?a:a+'〜'+b} 年${t?'　'+t:''}</small></div><div class="bar${n.startsWith('レスキュー')?' k':''}"><i style="left:${p(a)}%;width:${(b-a+1)/13*100}%"></i></div></div>`).join('');
+const li=a=>a.map(([y,n,s,w])=>`<li><b>${y}</b><div>${w?`<span class="new">${n}</span>`:n}${s?`<small>${s}</small>`:''}</div></li>`).join('');
+$('aws').innerHTML=li([[2026,'国際会議 ICICE 2026　Best Presentation Award','研究発表',1],[2025,'レスキューロボットコンテスト　レスキュー工学奨励賞','K.KNIGHTS'],[2025,'XROBOCON　Best Cheer Award','MECHANEKKO（東京科学大学ロボット技術研究会）'],[2025,'RSJ オープンフォーラム企画：目的外使用ロボットコンテスト　準優勝','KINKI KNIGHTS（レスキューロボコン 2 号機“Kyanite”）'],[2025,'優秀 RA（リサーチアシスタント）賞','個人'],[2024,'SI2024　優秀講演賞','KINKI KNIGHTS「レスキューロボットコンテストにおける K.KNIGHTS の取り組み」'],[2024,'レスキューロボットコンテスト　アイデア賞','K.KNIGHTS'],[2024,'Tech Award in Hack Osaka 2024　MVC（Most Variable Club）賞','KINKI KNIGHTS'],[2023,'発明・工夫コンテスト　優秀奨励賞','「3D プリンターを用いた旋盤加工品見本（模型）」'],[2022,'キャチロボバトルコンテスト　ベスト 8','重力に逆らうねこ'],[2022,'MONO-COTO INNOVATION 2022　本選出場','個人'],[2021,'レスキューロボットコンテスト　ベストパフォーマンス賞・ベストテレオペレーション賞','大工大エンジュニア']]);
+$('prs').innerHTML=li([[2026,'ものつくりセンター　利用者の声','コメント掲載'],[2025,'マブチモーター株式会社「動きのトビラ」','記事掲載'],[2025,'広報誌「東京科学大学 理工学系のとびら ～女子高校生へのメッセージ～」','記事掲載'],[2025,'理系とーくバー 一日店長','ご来店ありがとうございました'],[2024,'女性活躍応援フォーラム「新・東京科学大学へようこそ！」','パネリスト登壇'],[2024,'Tech Award in Hack Osaka 2024','オンライン登壇'],[2024,'SI2024','ポスター発表'],[2024,'「OIT 自律学修」','記事掲載'],[2024,'大阪工業大学 2025 入学案内','記事掲載'],[2023,'大阪工業大学 2024 入学案内','表紙'],[2023,'MONO-COTO CHALLENGE ENSHU 2023','大学生サポーター']]);
+const pl=a=>a.map(([n,s])=>`<li style="grid-template-columns:1fr"><div>${n}${s?`<small>${s}</small>`:''}</div></li>`).join('');
+$('team').innerHTML=pl([['KINKI KNIGHTS','言い出しっぺで団体をつくった。'],['東京科学大学ロボット技術研究会','20-romrom。Assist・Beast（代表）'],['重力に逆らうねこ','キャチロボ出場時のチーム名（22〜25）'],['あるみにうむ','Maker Faire や NT での出展名']]);
+$('lic').innerHTML=pl([['3 次元 CAD 利用技術者試験 2 級'],['危険物取扱者 乙種 4 類','6 類は合格証を申請前になくした'],['高等学校教諭一種免許状（工業）'],['その他いろいろ','たいていの特別講習は受けた気がする。溶接、クレーン、玉掛けとか'],['ドローン飛ばせるように研修受けてます！']]);
+const t=()=>{const d=new Date;$('clk').textContent=`${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`};t();setInterval(t,10000);
+for(const a of document.querySelectorAll('nav a'))a.onclick=()=>{document.querySelector(a.getAttribute('href')).open=true};
+}
+</script></body></html>
